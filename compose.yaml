@@ -12,15 +12,16 @@ services:
     environment:
       PYTHONDONTWRITEBYTECODE: "1"
       PYTHONUNBUFFERED: "1"
+      PORTAL_PORT: "${PORTAL_PORT:-8775}"
     command:
       - python
       - /app/docker/launcher.py
       - --port
-      - "8775"
+      - "${PORTAL_PORT:-8775}"
       - --data-dir
       - /data
     ports:
-      - "127.0.0.1:8775:8775"
+      - "127.0.0.1:${PORTAL_PORT:-8775}:${PORTAL_PORT:-8775}"
     volumes:
       - type: bind
         source: ./runtime
@@ -30,7 +31,7 @@ services:
         - CMD
         - python
         - -c
-        - "import urllib.request; response = urllib.request.urlopen('http://127.0.0.1:8775/api/health', timeout=3); assert response.status == 200; response.close()"
+        - "import os, urllib.request; port = os.environ.get('PORTAL_PORT', '8775'); response = urllib.request.urlopen('http://127.0.0.1:' + port + '/api/health', timeout=3); assert response.status == 200; response.close()"
       interval: 10s
       timeout: 5s
       start_period: 10s

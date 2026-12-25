@@ -53,3 +53,13 @@
   docker compose up -d --no-build
 Также доступны теги 1.3.1, 1.3, latest и sha-<коммит>.
 Образ публикуется автоматически workflow .github/workflows/publish-container.yml.
+
+ДРУГОЙ СВОБОДНЫЙ ПОРТ (если 8775 занят первой копией)
+В PowerShell перед командами Compose задайте переменную:
+  $env:PORTAL_PORT = "8776"
+  docker compose pull
+  docker compose up -d --no-build
+  docker compose ps
+Адреса этой копии: http://127.0.0.1:8776/ и http://127.0.0.1:8776/operator
+Переменная действует для всех последующих команд Compose в этом окне, включая
+docker compose run --rm portal при первом запуске. Сброс: Remove-Item Env:PORTAL_PORT.
