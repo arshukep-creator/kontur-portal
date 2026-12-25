@@ -45,3 +45,11 @@
    docker compose ps
 6. Откройте http://127.0.0.1:8775/ и войдите, например, как client-a.
 Пароль задаёт пользователь; в репозитории, Compose и переменных окружения его нет.
+
+ГОТОВЫЙ ОБРАЗ GITHUB CONTAINER REGISTRY
+Образ: ghcr.io/arshukep-creator/kontur-portal:v1.3.1
+Скачать и запустить без локальной сборки:
+  docker compose pull
+  docker compose up -d --no-build
+Также доступны теги 1.3.1, 1.3, latest и sha-<коммит>.
+Образ публикуется автоматически workflow .github/workflows/publish-container.yml.

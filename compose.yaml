@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: kontur-portal:local
+    image: ghcr.io/arshukep-creator/kontur-portal:v1.3.1
     container_name: kontur-portal
     init: true
     restart: unless-stopped

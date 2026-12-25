@@ -25,6 +25,7 @@
 | База данных | SQLite, файл `runtime/portal.sqlite3` |
 | Frontend | HTML5, CSS3, JavaScript без фреймворков и сборщиков |
 | Контейнер | `python:3.12-slim-bookworm`, непривилегированный пользователь `portal` |
+| Готовый образ | `ghcr.io/arshukep-creator/kontur-portal:v1.3.1` (публичный GHCR) |
 | Запуск | Docker Compose, сервис `portal`, healthcheck `/api/health` |
 
 В контейнере используется тот же `server.py` без изменений. Адаптер
@@ -34,6 +35,22 @@
 ## Локальный запуск через Docker Compose
 
 Требуется Docker Desktop. Проверено в Docker Desktop на Windows 10.
+
+### Готовый контейнер из GHCR
+
+Образ собирается и публикуется workflow [Publish Docker image](.github/workflows/publish-container.yml)
+при отправке тега `v*`. Публичный образ можно скачать и использовать без сборки:
+
+```powershell
+docker compose pull
+docker compose up -d --no-build
+docker compose ps
+```
+
+Образ: `ghcr.io/arshukep-creator/kontur-portal:v1.3.1`  
+Также публикуются теги `1.3.1`, `1.3`, `latest` и `sha-<коммит>`.
+
+### Сборка из исходников
 
 ```powershell
 docker compose up -d --build
