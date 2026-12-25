@@ -96,25 +96,32 @@ docker compose up -d
 docker compose logs --tail 50 portal
 ```
 
-### Другой свободный порт
+### Другой свободный порт и независимая копия
 
 По умолчанию используется `8775`. Если он занят другой копией портала, задайте
-свободный порт переменной `PORTAL_PORT` в текущем окне PowerShell до выполнения
-команд Compose:
+свободный порт и отдельные имя проекта/контейнера в текущем окне PowerShell до
+выполнения команд Compose:
 
 ```powershell
 $env:PORTAL_PORT = "8776"
+$env:COMPOSE_PROJECT_NAME = "kontur-portal-8776"
+$env:PORTAL_CONTAINER_NAME = "kontur-portal-8776"
 docker compose pull
 docker compose up -d --no-build
 docker compose ps
 ```
 
 Порт применяется одновременно к публикации Docker, аргументу `--port` сервера
-и healthcheck. Для этой копии адреса будут
+и healthcheck. Отдельные имена проекта и контейнера не дают второй копии
+остановить или заменить первую. Для этой копии адреса будут
 `http://127.0.0.1:8776/` и `http://127.0.0.1:8776/operator`.
 Переменная действует для всех последующих команд `docker compose` в этом окне,
 включая первый запуск из чистого клона (`docker compose run --rm portal`).
-Чтобы вернуться к значению по умолчанию: `Remove-Item Env:PORTAL_PORT`.
+Чтобы вернуться к значениям по умолчанию:
+
+```powershell
+Remove-Item Env:PORTAL_PORT, Env:COMPOSE_PROJECT_NAME, Env:PORTAL_CONTAINER_NAME
+```
 
 ### Первый запуск в чистом клоне
 
