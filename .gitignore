@@ -1,0 +1,59 @@
+# Локальные данные портала: база SQLite, сеансы, письма, runtime-состояние
+runtime/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.eml
+*.log
+logs/
+
+# Пароли, ключи, сертификаты, cookie и прочие секреты
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.ppk
+*.secret
+secrets/
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+cookies*
+credentials*
+
+# Кэши Python, виртуальные окружения и локальные инструменты
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.docker/
+
+# Частные копии, архивы, резервные снимки и временные файлы
+private/
+personal/
+backup/
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+*.tmp
+~$*
+* - копия*
+*копия*
+Copy of *
+AGENTS.md
