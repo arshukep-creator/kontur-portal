@@ -66,10 +66,13 @@ def print_first_run_help():
     print("вспомогательный запуск клавишами Ctrl+C. Портал запустится автоматически.", flush=True)
 
 
-def wait_for_database(db):
+INIT_MARKER = ".portal-initialized"
+
+
+def wait_for_database(database):
     """Stay alive in a detached container until the user initializes the DB."""
     print_first_run_help()
-    while not db.exists():
+    while not (database.parent / INIT_MARKER).exists():
         time.sleep(2)
     print("База создана. Запускаю портал.", flush=True)
 
@@ -78,6 +81,15 @@ if __name__ == "__main__":
     database = data_dir_from_args(sys.argv[1:]) / "portal.sqlite3"
     if not database.exists() and not stdin_can_prompt():
         wait_for_database(database)
+    original_initialize = server.initialize
+
+    def initialize_and_mark(db_path, password):
+        original_initialize(db_path, password)
+        # The detached container waits for this marker, not merely for the
+        # SQLite file. Thus it cannot migrate a half-initialized database.
+        Path(db_path).parent.joinpath(INIT_MARKER).write_text("ready\n", encoding="ascii")
+
+    server.initialize = initialize_and_mark
     try:
         server.main()
     except EOFError:
